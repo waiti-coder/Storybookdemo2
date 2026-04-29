@@ -1,0 +1,79 @@
+/* Remove default browser margin and padding from all elements */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* Set global font family, size, text color, and alignment */
+html {
+    font-family: Oswald, sans-serif; /* Added sans-serif as a fallback font */
+    font-size: 12px;                 /* FIX: was "font:12px" which is invalid shorthand */
+    color: black;
+    text-align: center;
+}
+
+/* Full viewport background with a cover image anchored to the right */
+body {
+    min-height: 100vh;
+    background-image: url(pexels-lina-1741230\ \(1\).jpg); /* Your background image */
+    background-size: cover;         /* Scale image to cover the full screen */
+    background-position: right;     /* Keep the right side of the image visible */
+    overflow: hidden;               /* Prevent scrollbars from appearing */
+}
+
+/* Left-side panel that contains the form */
+.wrapper {
+    box-sizing: border-box;         /* Padding is included in width/height */
+    background-color: burlywood;    /* Panel background color */
+    height: 100vh;                  /* Full viewport height */
+    padding: 10px;                  /* Inner spacing around content */
+    border-radius: 0 20px 0 20px;  /* Round top-right and bottom-left corners */
+    width: max(40%, 600px);         /* At least 600px, up to 40% of the screen */
+    display: flex;                  /* Use flexbox for layout */
+    flex-direction: column;         /* Stack children vertically */
+    justify-content: center;        /* Vertically center children */
+    align-items: center;            /* FIX: horizontally centers the form inside the wrapper */
+}
+
+/* The form layout */
+form {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    display: flex;                  /* Use flexbox for the form layout */
+    flex-direction: column;         /* Stack form fields vertically */
+    align-items: center;            /* Center fields horizontally */
+    width: min(400px, 100%);        /* Max 400px, shrinks on smaller screens */
+}
+
+/* Each row/div wrapping an input inside the form */
+form > div {
+    width: 100%;
+    display: flex;
+    justify-content: center;        /* Center the input within each row */
+}
+
+/* Style for all input fields */
+form input {
+    box-sizing: border-box;         /* Padding doesn't add to input's size */
+    font: inherit;                  /* Use the same font as the rest of the page */
+    border-radius: 0 10px 0 10px;  /* Round top-right and bottom-left corners */
+    background-color: wheat;   /* FIX: "dark orangered" is invalid — no space allowed in color names */
+    flex-grow: 1;                   /* Stretch input to fill available row width */
+    height: 50px;
+    border: 2px solid black;  /* FIX: same correction as background-color above */
+    transition: 150ms ease;         /* Smooth animation on hover/focus changes */
+}
+
+/* Hover effect for input fields */
+form input:hover {                  /* FIX: removed the space — "input :hover" was targeting children of input */
+    border: 2px solid white;        /* Border turns white when hovering over the input */
+}
+
+/* Style for the submit button */
+form button {
+    cursor: pointer;                /* Show hand cursor on hover */
+    font: inherit;                  /* Match the page font */
+    border: none;                   /* Remove default browser border */
+    background-color: orangered;    /* Button background color */
+    border-radius: 0 8px 0 8px;    /* Round top-right and bottom-left corners */
+}
